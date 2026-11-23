@@ -15,11 +15,18 @@ export function TopicCard({ topic, categorySlug }: TopicCardProps) {
       href={`/topics/${topic.slug}?category=${categorySlug}`}
     >
       <span className="topic-card__top">
-        <Layers3 size={17} strokeWidth={1.5} aria-hidden="true" />
-        <ArrowUpRight size={15} aria-hidden="true" />
+        <span className="topic-card__label">
+          <Layers3 size={15} strokeWidth={1.5} aria-hidden="true" />
+          Tópico
+        </span>
+        <ArrowUpRight
+          className="topic-card__arrow"
+          size={17}
+          aria-hidden="true"
+        />
       </span>
 
-      <span>
+      <span className="topic-card__copy">
         <span className="topic-card__title">{topic.name}</span>
         <span className="topic-card__description">
           {topic.description ?? "Explore este tópico."}
