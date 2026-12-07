@@ -1,3 +1,4 @@
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -7,22 +8,26 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
-images: {
-  remotePatterns: [
-    {
-      protocol: "https",
-      hostname: "images.unsplash.com",
-    },
-    {
-      protocol: "https",
-      hostname: "www.receitamaneira.com.br",
-    },
-    {
-      protocol: "https",
-      hostname: "i0.wp.com",
-    },
-  ],
-},
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+      },
+      {
+        protocol: "https",
+        hostname: "plus.unsplash.com",
+      },
+      {
+        protocol: "https",
+        hostname: "www.receitamaneira.com.br",
+      },
+      {
+        protocol: "https",
+        hostname: "i0.wp.com",
+      },
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {
