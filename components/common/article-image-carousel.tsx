@@ -70,7 +70,7 @@ export function ArticleImageCarousel({
                         src={image.imageUrl}
                         alt={isDuplicate || isRepeatedCopy ? "" : altText}
                         fill
-                        sizes="(max-width: 700px) 78vw, 380px"
+                        sizes="(max-width: 700px) 92vw, 500px"
                       />
                     </span>
                   </button>

@@ -1174,8 +1174,8 @@ input:focus-visible {
 .article-image-gallery__item {
   position: relative;
   display: block;
-  flex: 0 0 clamp(220px, 30vw, 380px);
-  width: clamp(220px, 30vw, 380px);
+  flex: 0 0 clamp(280px, 42vw, 500px);
+  width: clamp(280px, 42vw, 500px);
   padding: 0;
   border: 0;
   background: none;
