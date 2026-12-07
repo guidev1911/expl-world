@@ -5,7 +5,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, Clock3 } from "lucide-react";
 
-import { getArticleBySlug } from "@/services/article.service";
+import {
+  getArticleBySlug,
+  getArticleImages,
+} from "@/services/article.service";
 import { getArticleSections } from "@/services/article-section.service";
 import { ApiError } from "@/types/api";
 
@@ -17,13 +20,16 @@ type ArticlePageProps = {
 async function getArticleData(topicId: number, slug: string) {
   try {
     const article = await getArticleBySlug(topicId, slug);
-    const sectionsPage = await getArticleSections(article.id);
+    const [sectionsPage, articleImages] = await Promise.all([
+      getArticleSections(article.id),
+      getArticleImages(article.id),
+    ]);
 
     const sections = [...sectionsPage.content].sort(
       (a, b) => a.displayOrder - b.displayOrder
     );
 
-    return { article, sections };
+    return { article, sections, articleImages };
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) {
       notFound();
@@ -65,7 +71,10 @@ export default async function ArticlePage({
     notFound();
   }
 
-  const { article, sections } = await getArticleData(topicId, slug);
+  const { article, sections, articleImages } = await getArticleData(
+    topicId,
+    slug,
+  );
 
   const readingContent = sections
     .map((section) => section.content)
@@ -142,6 +151,38 @@ export default async function ArticlePage({
               <p className="whitespace-pre-line">{section.content}</p>
             </section>
           ))}
+
+          {articleImages.length > 0 && (
+            <section
+              className="article-image-gallery"
+              aria-labelledby="article-image-gallery-title"
+            >
+              <h2 id="article-image-gallery-title">Imagens relacionadas</h2>
+              <div className="article-image-gallery__grid">
+                {articleImages.map((image, index) => {
+                  const altText =
+                    image.altText?.trim() ||
+                    `Imagem ${index + 1} do artigo ${article.title}`;
+
+                  return (
+                    <figure className="article-image-gallery__item" key={image.id}>
+                      <div className="article-image-gallery__image">
+                        <Image
+                          src={image.imageUrl}
+                          alt={altText}
+                          fill
+                          sizes="(max-width: 700px) 100vw, (max-width: 1050px) 50vw, 760px"
+                        />
+                      </div>
+                      {image.altText?.trim() && (
+                        <figcaption>{image.altText}</figcaption>
+                      )}
+                    </figure>
+                  );
+                })}
+              </div>
+            </section>
+          )}
         </article>
 
         {sections.length > 0 && (

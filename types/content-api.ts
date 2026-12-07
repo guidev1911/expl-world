@@ -36,6 +36,13 @@ export type Article = {
   updatedAt: string;
 };
 
+export type ArticleImage = {
+  id: number;
+  imageUrl: string;
+  altText: string | null;
+  displayOrder: number;
+};
+
 export type ArticleSection = {
   id: number;
   title: string;

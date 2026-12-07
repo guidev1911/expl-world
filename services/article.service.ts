@@ -1,11 +1,17 @@
 
 import { cacheLife } from "next/cache";
 import { getApiResource } from "@/services/api";
-import type { Article } from "@/types/content-api";
+import type { Article, ArticleImage } from "@/types/content-api";
 import type { ApiPage } from "@/types/api";
 
 export function getArticles(): Promise<Article[]> {
   return getApiResource("/api/v1/articles") as Promise<Article[]>;
+}
+
+export function getArticleImages(articleId: number): Promise<ArticleImage[]> {
+  return getApiResource(
+    `/api/v1/articles/${articleId}/images`,
+  ) as Promise<ArticleImage[]>;
 }
 
 export function getArticlesByTopic(
