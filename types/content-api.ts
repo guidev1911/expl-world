@@ -39,7 +39,7 @@ export type Article = {
 export type ArticleImage = {
   id: number;
   imageUrl: string;
-  altText: string | null;
+  altText?: string | null;
   displayOrder: number;
 };
 

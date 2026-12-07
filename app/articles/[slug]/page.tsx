@@ -158,28 +158,52 @@ export default async function ArticlePage({
               aria-labelledby="article-image-gallery-title"
             >
               <h2 id="article-image-gallery-title">Imagens relacionadas</h2>
-              <div className="article-image-gallery__grid">
-                {articleImages.map((image, index) => {
-                  const altText =
-                    image.altText?.trim() ||
-                    `Imagem ${index + 1} do artigo ${article.title}`;
+              <div
+                className="article-image-gallery__viewport"
+                role="region"
+                aria-label="Carrossel de imagens relacionadas"
+                tabIndex={0}
+              >
+                <div
+                  className={`article-image-gallery__track${
+                    articleImages.length > 1
+                      ? " article-image-gallery__track--moving"
+                      : ""
+                  }`}
+                >
+                  {[false, ...(articleImages.length > 1 ? [true] : [])].map(
+                    (isDuplicate) => (
+                      <div
+                        className="article-image-gallery__group"
+                        key={isDuplicate ? "duplicate" : "original"}
+                        aria-hidden={isDuplicate}
+                      >
+                        {articleImages.map((image, index) => {
+                          const caption = image.altText?.trim();
+                          const altText =
+                            caption ||
+                            `Imagem ${index + 1} do artigo ${article.title}`;
 
-                  return (
-                    <figure className="article-image-gallery__item" key={image.id}>
-                      <div className="article-image-gallery__image">
-                        <Image
-                          src={image.imageUrl}
-                          alt={altText}
-                          fill
-                          sizes="(max-width: 700px) 100vw, (max-width: 1050px) 50vw, 760px"
-                        />
+                          return (
+                            <figure
+                              className="article-image-gallery__item"
+                              key={image.id}
+                            >
+                              <div className="article-image-gallery__image">
+                                <Image
+                                  src={image.imageUrl}
+                                  alt={altText}
+                                  fill
+                                  sizes="(max-width: 700px) 78vw, 620px"
+                                />
+                              </div>
+                            </figure>
+                          );
+                        })}
                       </div>
-                      {image.altText?.trim() && (
-                        <figcaption>{image.altText}</figcaption>
-                      )}
-                    </figure>
-                  );
-                })}
+                    ),
+                  )}
+                </div>
               </div>
             </section>
           )}
