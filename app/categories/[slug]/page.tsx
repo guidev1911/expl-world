@@ -7,7 +7,7 @@ import { Suspense } from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { ArticleCard } from "@/components/common/article-card";
 import { TopicCard } from "@/components/common/topic-card";
-import { articles } from "@/data/mock-content";
+import { getRandomArticlesByTopics } from "@/services/article.service";
 import { getCategoryBySlug } from "@/services/category.service";
 import { getTopicsByCategory } from "@/services/topic.service";
 
@@ -56,9 +56,9 @@ async function CategoryContent({ params }: CategoryPageProps) {
 
   const topicsResponse = await getTopicsByCategory(category.id);
   const categoryTopics = topicsResponse.content;
-
-  const categoryArticles = articles.filter(
-    (article) => article.categorySlug === slug,
+  const categoryArticles = await getRandomArticlesByTopics(
+    categoryTopics.map((topic) => topic.id),
+    3,
   );
 
   return (

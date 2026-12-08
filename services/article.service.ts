@@ -10,16 +10,12 @@ export function getArticles(): Promise<Article[]> {
   return getApiResource("/api/v1/articles") as Promise<Article[]>;
 }
 
-export async function getRandomArticles(limit = 3): Promise<Article[]> {
-  const categoriesPage = await getCategories(0, 100);
-  const topicPages = await Promise.all(
-    categoriesPage.content.map((category) =>
-      getTopicsByCategory(category.id, 0, 100),
-    ),
-  );
-  const topics = topicPages.flatMap((page) => page.content);
+export async function getRandomArticlesByTopics(
+  topicIds: number[],
+  limit = 3,
+): Promise<Article[]> {
   const articlePages = await Promise.all(
-    topics.map((topic) => getArticlesByTopic(topic.id, 0, 100)),
+    topicIds.map((topicId) => getArticlesByTopic(topicId, 0, 100)),
   );
   const articlesById = new Map(
     articlePages
@@ -38,6 +34,21 @@ export async function getRandomArticles(limit = 3): Promise<Article[]> {
   }
 
   return shuffledArticles.slice(0, limit);
+}
+
+export async function getRandomArticles(limit = 3): Promise<Article[]> {
+  const categoriesPage = await getCategories(0, 100);
+  const topicPages = await Promise.all(
+    categoriesPage.content.map((category) =>
+      getTopicsByCategory(category.id, 0, 100),
+    ),
+  );
+  const topics = topicPages.flatMap((page) => page.content);
+
+  return getRandomArticlesByTopics(
+    topics.map((topic) => topic.id),
+    limit,
+  );
 }
 
 export function getArticleImages(articleId: number): Promise<ArticleImage[]> {
