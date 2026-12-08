@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -10,8 +11,44 @@ import {
 } from "lucide-react";
 
 import { ArticleCard } from "@/components/common/article-card";
-import { featuredArticles } from "@/data/mock-content";
+import { getRandomArticles } from "@/services/article.service";
 import { getCategories } from "@/services/category.service";
+
+async function LatestArticles() {
+  const articles = await getRandomArticles(3);
+
+  if (articles.length === 0) {
+    return (
+      <div className="empty-state">
+        <p>Novos artigos serão adicionados em breve.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="article-grid">
+      {articles.map((article, index) => (
+        <ArticleCard article={article} index={index} key={article.id} />
+      ))}
+    </div>
+  );
+}
+
+function LatestArticlesLoading() {
+  return (
+    <div className="article-grid" aria-label="Carregando leituras">
+      {[0, 1, 2].map((index) => (
+        <div className="article-card" key={index} aria-hidden="true">
+          <div className="article-card__image-wrap" />
+          <div className="article-card__body">
+            <span className="article-card__category">Descobertas</span>
+            <span className="article-card__title">Carregando artigo...</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default async function Home() {
   const categoriesResponse = await getCategories();
@@ -131,16 +168,11 @@ export default async function Home() {
             </div>
             <div className="section-heading__aside">
               <p>Pequenas perguntas. Grandes perspectivas.</p>
-              <span className="demo-label">
-                Prévia editorial · conteúdo demonstrativo
-              </span>
             </div>
           </div>
-          <div className="article-grid">
-            {featuredArticles.map((article, index) => (
-              <ArticleCard article={article} index={index} key={article.slug} />
-            ))}
-          </div>
+          <Suspense fallback={<LatestArticlesLoading />}>
+            <LatestArticles />
+          </Suspense>
         </div>
       </section>
 

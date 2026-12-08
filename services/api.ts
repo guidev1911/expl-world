@@ -13,7 +13,7 @@ export async function getApiResource(path: string): Promise<unknown> {
 
   if (!response.ok) {
     throw new ApiError(
-      `A API respondeu com o status ${response.status}.`,
+      `A API respondeu com o status ${response.status} em ${normalizedPath}.`,
       response.status,
     );
   }
